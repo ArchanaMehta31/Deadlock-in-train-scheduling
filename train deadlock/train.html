@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Scheduling and Deadlock Simulation</title>
+    <link rel="stylesheet" href="train_style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="simulation-area">
+            <canvas id="railwayCanvas"></canvas>
+            <div class="controls">
+                <button id="startSimulation">Start Simulation</button>
+                <button id="pauseSimulation">Pause</button>
+                <button id="resetSimulation">Reset</button>
+                <button id="preventDeadlock" class="prevention-btn">Prevent Deadlock</button>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="theory">Theory</button>
+                <button class="tab-btn" data-tab="schedule">Schedule</button>
+                <button class="tab-btn" data-tab="prevention">Prevention</button>
+            </div>
+
+            <div class="tab-content">
+                <div id="theory" class="tab-pane active">
+                    <h2>What is Deadlock?</h2>
+                    <p>A deadlock is a situation where two or more trains are unable to proceed because each is waiting for resources held by another train.</p>
+                    
+                    <h3>Deadlock Detection</h3>
+                    <p>We use the Banker's Algorithm to detect potential deadlocks:</p>
+                    <ul>
+                        <li>Banker's Algorithm: Ensures system remains in safe state</li>
+                        <li>Tracks resource allocation and requests</li>
+                    </ul>
+
+                    <h3>Deadlock Prevention</h3>
+                    <p>Methods used to prevent deadlocks:</p>
+                    <ul>
+                        <li>Priority-based scheduling</li>
+                        <li>Safe state verification</li>
+                        <li>Resource preemption</li>
+                    </ul>
+
+                    <h3>Deadlock Recovery</h3>
+                    <p>When deadlock is detected:</p>
+                    <ul>
+                        <li>Force preemption of resources</li>
+                        <li>Rollback to safe state</li>
+                        <li>Train rerouting</li>
+                    </ul>
+                </div>
+
+                <div id="schedule" class="tab-pane">
+                    <h2>Train Schedule</h2>
+                    <div class="schedule-table">
+                        <table id="trainSchedule">
+                            <thead>
+                                <tr>
+                                    <th>Train Name</th>
+                                    <th>Current Track</th>
+                                    <th>Next Track</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                              
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="prevention" class="tab-pane">
+                    <h2>Deadlock Prevention</h2>
+                    <div class="prevention-info">
+                        <h3>Current Status:</h3>
+                        <p id="preventionStatus">No deadlock detected</p>
+                        <div id="preventionActions" class="hidden">
+                            <h3>Prevention Actions:</h3>
+                            <ul id="preventionSteps">
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="train_func.js"></script>
+</body>
+</html> 
